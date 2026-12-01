@@ -68,7 +68,7 @@ jobs:
             install: pacman --disable-sandbox -Syu --noconfirm --needed python && pacman --disable-sandbox -U --noconfirm ./dist/*.pkg.tar.zst
     container: ${{ matrix.image }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -94,7 +94,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
